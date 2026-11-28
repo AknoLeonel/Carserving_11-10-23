@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://www.guinchosudoeste.com.br/sitemap.xml

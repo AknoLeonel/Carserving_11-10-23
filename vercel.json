@@ -1,0 +1,448 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?guinchosbrasil\\.com\\.br"
+        }
+      ],
+      "destination": "/r/brasil/index.html"
+    },
+    {
+      "source": "/robots.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?guinchosbrasil\\.com\\.br"
+        }
+      ],
+      "destination": "/r/brasil/robots.txt"
+    },
+    {
+      "source": "/sitemap.xml",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?guinchosbrasil\\.com\\.br"
+        }
+      ],
+      "destination": "/r/brasil/sitemap.xml"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?guinchoguaradf\\.com\\.br"
+        }
+      ],
+      "destination": "/r/guara/index.html"
+    },
+    {
+      "source": "/robots.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?guinchoguaradf\\.com\\.br"
+        }
+      ],
+      "destination": "/r/guara/robots.txt"
+    },
+    {
+      "source": "/sitemap.xml",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?guinchoguaradf\\.com\\.br"
+        }
+      ],
+      "destination": "/r/guara/sitemap.xml"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?guinchoaguasclaras\\.com\\.br"
+        }
+      ],
+      "destination": "/r/aguas-claras/index.html"
+    },
+    {
+      "source": "/robots.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?guinchoaguasclaras\\.com\\.br"
+        }
+      ],
+      "destination": "/r/aguas-claras/robots.txt"
+    },
+    {
+      "source": "/sitemap.xml",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?guinchoaguasclaras\\.com\\.br"
+        }
+      ],
+      "destination": "/r/aguas-claras/sitemap.xml"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?guinchoasanorte\\.com\\.br"
+        }
+      ],
+      "destination": "/r/asa-norte/index.html"
+    },
+    {
+      "source": "/robots.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?guinchoasanorte\\.com\\.br"
+        }
+      ],
+      "destination": "/r/asa-norte/robots.txt"
+    },
+    {
+      "source": "/sitemap.xml",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?guinchoasanorte\\.com\\.br"
+        }
+      ],
+      "destination": "/r/asa-norte/sitemap.xml"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?guinchoasasul\\.com\\.br"
+        }
+      ],
+      "destination": "/r/asa-sul/index.html"
+    },
+    {
+      "source": "/robots.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?guinchoasasul\\.com\\.br"
+        }
+      ],
+      "destination": "/r/asa-sul/robots.txt"
+    },
+    {
+      "source": "/sitemap.xml",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?guinchoasasul\\.com\\.br"
+        }
+      ],
+      "destination": "/r/asa-sul/sitemap.xml"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?guinchotaguatinga\\.com\\.br"
+        }
+      ],
+      "destination": "/r/taguatinga/index.html"
+    },
+    {
+      "source": "/robots.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?guinchotaguatinga\\.com\\.br"
+        }
+      ],
+      "destination": "/r/taguatinga/robots.txt"
+    },
+    {
+      "source": "/sitemap.xml",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?guinchotaguatinga\\.com\\.br"
+        }
+      ],
+      "destination": "/r/taguatinga/sitemap.xml"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?guinchovicentepires\\.com\\.br"
+        }
+      ],
+      "destination": "/r/vicente-pires/index.html"
+    },
+    {
+      "source": "/robots.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?guinchovicentepires\\.com\\.br"
+        }
+      ],
+      "destination": "/r/vicente-pires/robots.txt"
+    },
+    {
+      "source": "/sitemap.xml",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?guinchovicentepires\\.com\\.br"
+        }
+      ],
+      "destination": "/r/vicente-pires/sitemap.xml"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?guincholagosul\\.com\\.br"
+        }
+      ],
+      "destination": "/r/lago-sul/index.html"
+    },
+    {
+      "source": "/robots.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?guincholagosul\\.com\\.br"
+        }
+      ],
+      "destination": "/r/lago-sul/robots.txt"
+    },
+    {
+      "source": "/sitemap.xml",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?guincholagosul\\.com\\.br"
+        }
+      ],
+      "destination": "/r/lago-sul/sitemap.xml"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?guinchosudoeste\\.com\\.br"
+        }
+      ],
+      "destination": "/r/sudoeste/index.html"
+    },
+    {
+      "source": "/robots.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?guinchosudoeste\\.com\\.br"
+        }
+      ],
+      "destination": "/r/sudoeste/robots.txt"
+    },
+    {
+      "source": "/sitemap.xml",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?guinchosudoeste\\.com\\.br"
+        }
+      ],
+      "destination": "/r/sudoeste/sitemap.xml"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?guinchoceilandia\\.com\\.br"
+        }
+      ],
+      "destination": "/r/ceilandia/index.html"
+    },
+    {
+      "source": "/robots.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?guinchoceilandia\\.com\\.br"
+        }
+      ],
+      "destination": "/r/ceilandia/robots.txt"
+    },
+    {
+      "source": "/sitemap.xml",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?guinchoceilandia\\.com\\.br"
+        }
+      ],
+      "destination": "/r/ceilandia/sitemap.xml"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?guinchorecantodasemas\\.com\\.br"
+        }
+      ],
+      "destination": "/r/recanto-das-emas/index.html"
+    },
+    {
+      "source": "/robots.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?guinchorecantodasemas\\.com\\.br"
+        }
+      ],
+      "destination": "/r/recanto-das-emas/robots.txt"
+    },
+    {
+      "source": "/sitemap.xml",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?guinchorecantodasemas\\.com\\.br"
+        }
+      ],
+      "destination": "/r/recanto-das-emas/sitemap.xml"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?guinchobandeirante\\.com\\.br"
+        }
+      ],
+      "destination": "/r/nucleo-bandeirante/index.html"
+    },
+    {
+      "source": "/robots.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?guinchobandeirante\\.com\\.br"
+        }
+      ],
+      "destination": "/r/nucleo-bandeirante/robots.txt"
+    },
+    {
+      "source": "/sitemap.xml",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?guinchobandeirante\\.com\\.br"
+        }
+      ],
+      "destination": "/r/nucleo-bandeirante/sitemap.xml"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?guinchobrasilia\\.com\\.br"
+        }
+      ],
+      "destination": "/r/brasilia/index.html"
+    },
+    {
+      "source": "/robots.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?guinchobrasilia\\.com\\.br"
+        }
+      ],
+      "destination": "/r/brasilia/robots.txt"
+    },
+    {
+      "source": "/sitemap.xml",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?guinchobrasilia\\.com\\.br"
+        }
+      ],
+      "destination": "/r/brasilia/sitemap.xml"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?guincho24horasdf\\.com\\.br"
+        }
+      ],
+      "destination": "/r/24-horas-df/index.html"
+    },
+    {
+      "source": "/robots.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?guincho24horasdf\\.com\\.br"
+        }
+      ],
+      "destination": "/r/24-horas-df/robots.txt"
+    },
+    {
+      "source": "/sitemap.xml",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?guincho24horasdf\\.com\\.br"
+        }
+      ],
+      "destination": "/r/24-horas-df/sitemap.xml"
+    },
+    {
+      "source": "/",
+      "destination": "/r/brasil/index.html"
+    },
+    {
+      "source": "/robots.txt",
+      "destination": "/r/brasil/robots.txt"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/r/brasil/sitemap.xml"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        }
+      ]
+    }
+  ]
+}

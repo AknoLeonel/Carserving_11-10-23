@@ -1,141 +1,72 @@
-const menuBtn = document.getElementById("menu-btn");
-const navLinks = document.getElementById("nav-links");
-const menuBtnIcon = menuBtn.querySelector("i");
+// Guinchos Brasil — interações da landing page. Sem dependências externas.
+(function () {
+  "use strict";
 
-menuBtn.addEventListener("click", (e) => {
-  navLinks.classList.toggle("open");
-
-  const isOpen = navLinks.classList.contains("open");
-  menuBtnIcon.setAttribute(
-    "class",
-    isOpen ? "ri-close-line" : "ri-menu-3-line"
-  );
-});
-
-navLinks.addEventListener("click", (e) => {
-  navLinks.classList.remove("open");
-  menuBtnIcon.setAttribute("class", "ri-menu-3-line");
-});
-
-const scrollRevealOptions = {
-  distance: "50px",
-  origin: "bottom",
-  duration: 1000,
-};
-
-// header container
-ScrollReveal().reveal(".header__content h1", {
-  ...scrollRevealOptions,
-});
-
-ScrollReveal().reveal(".header__btn", {
-  ...scrollRevealOptions,
-  delay: 500,
-});
-
-// service container
-ScrollReveal().reveal(".service__card", {
-  ...scrollRevealOptions,
-  interval: 500,
-});
-
-// price container
-ScrollReveal().reveal(".price__card", {
-  ...scrollRevealOptions,
-  interval: 500,
-});
-
-const swiper = new Swiper(".swiper", {
-  loop: true,
-  pagination: {
-    el: ".swiper-pagination",
-  },
-});
-
-// --- LÓGICA DE DISTRIBUIÇÃO POR DOMÍNIO ---
-document.addEventListener("DOMContentLoaded", function() {
-    // Pega o domínio atual e converte para minúsculas
-    const dominioAtual = window.location.hostname.toLowerCase();
-    
-    // Configurações para TODOS os domínios que você adicionou
-    const configuracoes = {
-        "guinchobandeirante": { 
-            cidade: "no Núcleo Bandeirante",
-            tituloPagina: "Guincho no Bandeirante - Chegamos Rápido",
-            nomeEmpresa: "Guincho Bandeirante"
-        },
-        "guinchoasasul": { 
-            cidade: "na Asa Sul",
-            tituloPagina: "Guincho na Asa Sul - 24 Horas",
-            nomeEmpresa: "Guincho Asa Sul"
-        },
-        "guinchoasanorte": { 
-            cidade: "na Asa Norte",
-            tituloPagina: "Guincho na Asa Norte - Rápido e Barato",
-            nomeEmpresa: "Guincho Asa Norte"
-        },
-        "guincholagosul": { 
-            cidade: "no Lago Sul",
-            tituloPagina: "Guincho no Lago Sul - Atendimento VIP",
-            nomeEmpresa: "Guincho Lago Sul"
-        },
-        "guinchovicentepires": { 
-            cidade: "em Vicente Pires",
-            tituloPagina: "Guincho em Vicente Pires - Chegamos Já",
-            nomeEmpresa: "Guincho Vicente Pires"
-        },
-        "guinchotaguatinga": { 
-            cidade: "em Taguatinga",
-            tituloPagina: "Guincho em Taguatinga - 24h",
-            nomeEmpresa: "Guincho Taguatinga"
-        },
-        "guinchosudoeste": { 
-            cidade: "no Sudoeste",
-            tituloPagina: "Guincho no Sudoeste - Auto Socorro",
-            nomeEmpresa: "Guincho Sudoeste"
-        },
-        "guinchoceilandia": { 
-            cidade: "na Ceilândia",
-            tituloPagina: "Guincho na Ceilândia - Preço Justo",
-            nomeEmpresa: "Guincho Ceilândia"
-        },
-        "guinchoaguasclaras": { 
-            cidade: "em Águas Claras",
-            tituloPagina: "Guincho em Águas Claras - 24 Horas",
-            nomeEmpresa: "Guincho Águas Claras"
-        },
-        "guincho24horasdf": { 
-            cidade: "no DF e Entorno",
-            tituloPagina: "Guincho 24 Horas DF - Socorro Rápido",
-            nomeEmpresa: "Guincho 24h DF"
-        },
-        
-        // Padrão (Fallback)
-        "default": {
-            cidade: "no Guará e entorno",
-            tituloPagina: "Guincho 24h no Guará: Chegamos em Minutos!",
-            nomeEmpresa: "Guincho Guará"
-        }
+  // Menu do celular
+  var toggle = document.querySelector(".nav__toggle");
+  var menu = document.getElementById("menu");
+  if (toggle && menu) {
+    var setOpen = function (open) {
+      menu.classList.toggle("is-open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+      var use = toggle.querySelector("use");
+      if (use) use.setAttribute("href", open ? "#i-close" : "#i-menu");
     };
+    toggle.addEventListener("click", function () {
+      setOpen(!menu.classList.contains("is-open"));
+    });
+    menu.addEventListener("click", function (e) {
+      if (e.target.closest("a")) setOpen(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && menu.classList.contains("is-open")) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+  }
 
-    let config = configuracoes["default"];
+  // Borda do topo ao rolar
+  var topbar = document.querySelector(".topbar");
+  if (topbar) {
+    var onScroll = function () {
+      topbar.classList.toggle("is-scrolled", window.scrollY > 8);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
 
-    // Procura se alguma chave da configuração existe na URL atual
-    for (let chave in configuracoes) {
-        if (dominioAtual.includes(chave) && chave !== "default") {
-            config = configuracoes[chave];
-            break;
-        }
-    }
+  // Animação de entrada. A classe que esconde os itens só entra aqui, então
+  // se este arquivo não carregar o conteúdo continua visível.
+  var items = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    document.documentElement.classList.add("reveal-ready");
+    var io = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-in");
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: "0px 0px -8% 0px" }
+    );
+    items.forEach(function (el) { io.observe(el); });
+  } else {
+    items.forEach(function (el) { el.classList.add("is-in"); });
+  }
 
-    // Aplica as mudanças no HTML
-    const locationSpan = document.getElementById("dynamic-location");
-    const pageTitle = document.getElementById("page-title");
-    const logoText = document.getElementById("logo-text");
-    const footerLogoText = document.getElementById("footer-logo-text");
-
-    if (locationSpan) locationSpan.innerText = config.cidade;
-    if (pageTitle) document.title = config.tituloPagina;
-    if (logoText) logoText.innerText = config.nomeEmpresa;
-    if (footerLogoText) footerLogoText.innerText = config.nomeEmpresa;
-});
+  // Conversão do Google Ads em cliques de WhatsApp e telefone.
+  // O link segue normalmente (sem preventDefault): se o gtag estiver bloqueado
+  // por um bloqueador de anúncios, o cliente ainda chega ao WhatsApp/telefone.
+  document.addEventListener("click", function (e) {
+    var link = e.target.closest("a[data-conv]");
+    if (!link || typeof window.gtag !== "function" || !window.GADS_CONVERSION) return;
+    window.gtag("event", "conversion", {
+      send_to: window.GADS_CONVERSION,
+      transport_type: "beacon",
+    });
+  });
+})();

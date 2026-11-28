@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://www.guincho24horasdf.com.br/sitemap.xml
