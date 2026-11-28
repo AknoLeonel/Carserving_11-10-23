@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://www.guinchotaguatinga.com.br/sitemap.xml
