@@ -60,7 +60,7 @@ Outras convenções:
 
 - Não adicione bibliotecas de CDN (ScrollReveal, Swiper e Remixicon foram removidos de propósito). Os ícones são `<symbol>` no sprite de `page.mjs`: use `icon('id')`.
 - `main.js` é ES5 dentro de uma IIFE e cuida do menu, da animação de entrada e da conversão do Ads. A classe `reveal-ready`, que esconde os `.reveal`, é adicionada pelo próprio `main.js`: sem JS, o conteúdo continua visível.
-- Conversão do Google Ads: links com `data-conv` disparam `gtag('event','conversion', { transport_type: 'beacon' })`. **Nunca** use `preventDefault` nem navegue pelo callback: com bloqueador de anúncios o botão de WhatsApp para de funcionar.
+- Conversão do Google Ads: links com `data-conv` disparam `gtag('event','conversion', { transport_type: 'beacon' })`, com o rótulo de `SITE.gadsConversions.whatsapp` ou `.phone` conforme o `href` (`tel:` é telefone). Se `SITE.ga4Id` estiver preenchido, também vão ao GA4 os eventos `click_whatsapp` e `click_phone` com `region` e `link_location`. A configuração chega ao `main.js` por `window.GB_TRACK`. **Nunca** use `preventDefault` nem navegue pelo callback: com bloqueador de anúncios o botão de WhatsApp para de funcionar.
 - Telefone sempre como `tel:+55...`, e WhatsApp com `https://wa.me/<e164>?text=...` codificado.
 - Breakpoints: 420px (logo e placa menores), 600px, 900px (grades) e 1180px (menu completo; abaixo dele, hambúrguer e barra fixa `.dock`). Teste em 320px: nenhuma página pode ter rolagem horizontal.
 - A imagem do hero (LCP) não pode ter `loading="lazy"`. Ela tem preload com `media` separado para celular (`hero-m-*`) e desktop (`hero-*`). Todas as imagens levam `width` e `height`.
