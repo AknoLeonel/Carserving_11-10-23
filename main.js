@@ -58,15 +58,32 @@
     items.forEach(function (el) { el.classList.add("is-in"); });
   }
 
-  // Conversão do Google Ads em cliques de WhatsApp e telefone.
+  // Conversão do Google Ads e eventos do GA4 em cliques de WhatsApp e telefone.
   // O link segue normalmente (sem preventDefault): se o gtag estiver bloqueado
   // por um bloqueador de anúncios, o cliente ainda chega ao WhatsApp/telefone.
+  var placeOf = function (link) {
+    var box = link.closest("section, header, footer, .dock");
+    if (!box) return "outro";
+    return box.id || box.className.split(" ")[0] || "outro";
+  };
   document.addEventListener("click", function (e) {
     var link = e.target.closest("a[data-conv]");
-    if (!link || typeof window.gtag !== "function" || !window.GADS_CONVERSION) return;
-    window.gtag("event", "conversion", {
-      send_to: window.GADS_CONVERSION,
-      transport_type: "beacon",
-    });
+    var t = window.GB_TRACK;
+    if (!link || !t || typeof window.gtag !== "function") return;
+    var kind = (link.getAttribute("href") || "").indexOf("tel:") === 0 ? "phone" : "whatsapp";
+    if (t.conv && t.conv[kind]) {
+      window.gtag("event", "conversion", {
+        send_to: t.conv[kind],
+        transport_type: "beacon",
+      });
+    }
+    if (t.ga4) {
+      window.gtag("event", kind === "phone" ? "click_phone" : "click_whatsapp", {
+        send_to: t.ga4,
+        region: t.region,
+        link_location: placeOf(link),
+        transport_type: "beacon",
+      });
+    }
   });
 })();

@@ -26,7 +26,16 @@ export const SITE = {
   ],
   email: 'autosocorrodf@gmail.com',
   gadsId: 'AW-17648210471',
-  gadsConversion: 'AW-17648210471/ULNbCLGY5sobEKekqd9B',
+  // Conversão do Google Ads por tipo de clique. Hoje os dois usam o mesmo rótulo.
+  // [CONFIRMAR] Crie no Google Ads uma ação "Clique no WhatsApp" e outra "Clique no telefone"
+  // (Metas → Conversões → Site, configuração manual) e troque cada rótulo aqui.
+  gadsConversions: {
+    whatsapp: 'AW-17648210471/ULNbCLGY5sobEKekqd9B',
+    phone: 'AW-17648210471/ULNbCLGY5sobEKekqd9B',
+  },
+  // [CONFIRMAR] ID de medição do GA4 (G-XXXXXXXXXX). Vazio: os eventos click_whatsapp e
+  // click_phone não são enviados.
+  ga4Id: '',
   years: 20,
   mainHost: 'guinchosbrasil.com.br',
 };

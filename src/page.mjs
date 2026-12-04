@@ -207,8 +207,9 @@ export function render(r, { year }) {
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', '${SITE.gadsId}');
-  window.GADS_CONVERSION = '${SITE.gadsConversion}';
+  gtag('config', '${SITE.gadsId}');${SITE.ga4Id ? `
+  gtag('config', '${SITE.ga4Id}');` : ''}
+  window.GB_TRACK = ${JSON.stringify({ region: r.slug || 'brasil', ga4: SITE.ga4Id || '', conv: SITE.gadsConversions })};
 </script>
 <script type="application/ld+json">${jsonLd(r)}</script>
 </head>
