@@ -58,6 +58,30 @@
     items.forEach(function (el) { el.classList.add("is-in"); });
   }
 
+  // Origem do anúncio na mensagem do WhatsApp. Quem chega por anúncio traz o gclid
+  // (e às vezes utm_campaign) na URL: o código vai no fim da mensagem para a central
+  // gravar junto com o pedido e depois importar o serviço concluído no Google Ads.
+  var param = function (name) {
+    var m = new RegExp("[?&]" + name + "=([^&#]*)").exec(window.location.search);
+    if (!m) return "";
+    try { return decodeURIComponent(m[1].replace(/\+/g, " ")); } catch (err) { return ""; }
+  };
+  var ref = "";
+  var gclid = param("gclid");
+  var campaign = param("utm_campaign").replace(/[^\w\- ]/g, "").slice(0, 60);
+  if (/^[\w-]{10,200}$/.test(gclid)) ref += " Código do anúncio: " + gclid + ".";
+  if (campaign) ref += " Campanha: " + campaign + ".";
+  try {
+    if (ref) window.sessionStorage.setItem("gb_ref", ref);
+    else ref = window.sessionStorage.getItem("gb_ref") || "";
+  } catch (err) { /* navegação privada sem sessionStorage */ }
+  if (ref) {
+    var waLinks = document.querySelectorAll('a[data-conv][href*="wa.me/"][href*="text="]');
+    for (var i = 0; i < waLinks.length; i++) {
+      waLinks[i].setAttribute("href", waLinks[i].getAttribute("href") + encodeURIComponent(ref));
+    }
+  }
+
   // Conversão do Google Ads e eventos do GA4 em cliques de WhatsApp e telefone.
   // O link segue normalmente (sem preventDefault): se o gtag estiver bloqueado
   // por um bloqueador de anúncios, o cliente ainda chega ao WhatsApp/telefone.

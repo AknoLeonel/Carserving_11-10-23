@@ -57,12 +57,6 @@ const PHOTOS = [
   ['atendimento-07', 800, 600, 'Trator transportado em caminhão-plataforma'],
 ];
 
-const TESTIMONIALS = [
-  ['Meu carro quebrou na EPTG em horário de pico. Liguei e eles chegaram rápido. O motorista foi super cuidadoso com o carro.', 'Sarah T.'],
-  ['Já precisei do guincho duas vezes e nunca me decepcionaram. Pontuais, profissionais e com preço justo.', 'João P.'],
-  ['A bateria morreu no estacionamento do shopping. Chegaram em menos de 30 minutos e resolveram na hora.', 'David S.'],
-];
-
 const listPt = (a) => new Intl.ListFormat('pt-BR', { type: 'conjunction' }).format(a);
 
 function faqs(r) {
@@ -136,6 +130,7 @@ function jsonLd(r) {
       description: r.description,
       inLanguage: 'pt-BR',
       about: { '@id': `${url}#service` },
+      dateModified: SITE.updated,
       publisher: { '@id': `${mainUrl}#business` },
     },
     {
@@ -158,7 +153,7 @@ export function render(r, { year }) {
   const url = canonical(r.host);
   const ogImg = `${url}assets/og/${r.slug || 'guinchos-brasil'}.jpg`;
   const regionLabel = r.slug ? r.name : 'DF e Entorno';
-  const waText = (v) => `Olá! Preciso de guincho${v ? ` para ${v}` : ''} ${r.prep}.`;
+  const waText = (v) => `Olá! Preciso de guincho${v ? ` para ${v}` : ''} ${r.prep}. Vim pelo site ${r.host}.`;
   const waMain = wa(waText());
   // Página principal lista todas as regiões; as regionais linkam a principal e as vizinhas
   const others = r.slug
@@ -174,7 +169,7 @@ export function render(r, { year }) {
 <title>${esc(r.title)}</title>
 <meta name="description" content="${esc(r.description)}">
 <link rel="canonical" href="${url}">
-<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="robots" content="${r.index === false ? 'noindex, follow' : 'index, follow, max-image-preview:large'}">
 <meta name="theme-color" content="#111111">
 <meta name="geo.region" content="BR-DF">
 <meta name="geo.placename" content="${esc(r.slug ? `${r.name}, Distrito Federal` : 'Distrito Federal')}">
@@ -254,8 +249,8 @@ ${SPRITE}
       </div>
       <ul class="hero__trust">
         <li><strong>24h</strong><span>todos os dias</span></li>
-        <li><strong>${SITE.years} anos</strong><span>de estrada</span></li>
-        <li><strong>12 mil+</strong><span>atendimentos</span></li>
+        ${SITE.years ? `<li><strong>${SITE.years} anos</strong><span>de estrada</span></li>` : '<li><strong>Plataforma</strong><span>com rampa e cinta</span></li>'}
+        ${SITE.jobs ? `<li><strong>${esc(SITE.jobs)}</strong><span>atendimentos</span></li>` : `<li><strong>Todo o DF</strong><span>${r.slug ? 'e região' : 'e Entorno'}</span></li>`}
       </ul>
     </div>
   </section>
@@ -325,17 +320,21 @@ ${SPRITE}
       </div>
       <figure class="region__img">
         <img src="/assets/img/sobre.webp" alt="Guincho-plataforma da rede transportando carro em Brasília" width="900" height="600" loading="lazy" decoding="async">
-        <figcaption>${SITE.years} anos de estrada no DF</figcaption>
+        <figcaption>${SITE.years ? `${SITE.years} anos de estrada no DF` : 'Guincho-plataforma da rede no DF'}</figcaption>
       </figure>
     </div>
   </section>
 
   <section class="stats" aria-label="Números">
     <ul class="wrap stats__grid">
-      <li><strong>12 mil+</strong><span>atendimentos realizados</span></li>
-      <li><strong>${SITE.years}</strong><span>anos de experiência</span></li>
-      <li><strong>24/7</strong><span>atendimento sem pausa</span></li>
-      <li><strong>${SITE.phones.length}</strong><span>linhas de atendimento</span></li>
+      ${[
+        SITE.jobs && [esc(SITE.jobs), 'atendimentos realizados'],
+        SITE.years && [SITE.years, 'anos de experiência'],
+        ['24/7', 'atendimento sem pausa'],
+        [SERVICES.length, 'serviços de socorro'],
+        [VEHICLES.length, 'tipos de veículo'],
+        [SITE.phones.length, 'linhas de atendimento'],
+      ].filter(Boolean).slice(0, 4).map(([n, t]) => `<li><strong>${n}</strong><span>${t}</span></li>`).join('\n      ')}
     </ul>
   </section>
 
@@ -350,19 +349,19 @@ ${SPRITE}
     </ul>
   </section>
 
-  <section class="section section--alt" id="depoimentos" aria-labelledby="dep-title">
+  ${SITE.testimonials.length ? `<section class="section section--alt" id="depoimentos" aria-labelledby="dep-title">
     <div class="wrap">
       <p class="kicker">Depoimentos</p>
       <h2 class="title" id="dep-title">Quem chamou, recomenda</h2>
       <div class="quotes">
-        ${TESTIMONIALS.map(([t, n]) => `<figure class="quote reveal">
+        ${SITE.testimonials.map(([t, n]) => `<figure class="quote reveal">
           <div class="quote__stars" role="img" aria-label="5 de 5 estrelas">${icon('star', 'ic ic--star').repeat(5)}</div>
           <blockquote><p>${esc(t)}</p></blockquote>
           <figcaption><span class="quote__avatar" aria-hidden="true">${esc(n[0])}</span>${esc(n)}</figcaption>
         </figure>`).join('\n        ')}
       </div>
     </div>
-  </section>
+  </section>` : ''}
 
   <section class="section partner" id="parceiro" aria-labelledby="parceiro-title">
     <div class="wrap partner__in">
@@ -431,7 +430,7 @@ ${SPRITE}
       </ul>
     </div>
   </div>
-  <p class="footer__bar">© ${year} Guinchos Brasil. Todos os direitos reservados.</p>
+  <p class="footer__bar">© ${year} Guinchos Brasil. Todos os direitos reservados. · Página atualizada em <time datetime="${SITE.updated}">${new Date(`${SITE.updated}T12:00:00Z`).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</time>.</p>
 </footer>
 
 <div class="dock" role="group" aria-label="Chamar guincho">

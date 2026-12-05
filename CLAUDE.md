@@ -43,6 +43,8 @@ O build para com erro se:
 - `plate` não seguir o manual: mais de 10 letras quebra em duas linhas (`\n`), 10 ou menos fica em uma.
 
 Outras convenções:
+- `SITE.years`, `SITE.jobs` e `SITE.testimonials` só recebem valor com fonte confirmada pela empresa; `null` ou lista vazia escondem o item (a IA repete o que está na página). `SITE.updated` é a data visível no rodapé, no `dateModified` e no `lastmod` do sitemap: atualize ao mudar o texto.
+- `index: false` numa região gera `noindex, follow` e sitemap vazio, para domínio que fica só como landing do Google Ads.
 - `prep` é a preposição mais o nome ("no Guará", "em Taguatinga", "na Asa Sul"). `nearbyText` é a lista de vizinhas já com artigos ("o Guará, a Candangolândia e o Riacho Fundo"). Não monte frases com `join(', ')`.
 - Cada região precisa de `intro` e `places` próprios: os 14 domínios não podem ter texto igual. Não invente endereço, coordenadas, prazos de chegada ou avaliações.
 - **Novo domínio:** adicione a entrada, rode `npm run assets && npm run pages`, commite e adicione o domínio no projeto da Vercel.
@@ -61,7 +63,7 @@ Outras convenções:
 - Não adicione bibliotecas de CDN (ScrollReveal, Swiper e Remixicon foram removidos de propósito). Os ícones são `<symbol>` no sprite de `page.mjs`: use `icon('id')`.
 - `main.js` é ES5 dentro de uma IIFE e cuida do menu, da animação de entrada e da conversão do Ads. A classe `reveal-ready`, que esconde os `.reveal`, é adicionada pelo próprio `main.js`: sem JS, o conteúdo continua visível.
 - Conversão do Google Ads: links com `data-conv` disparam `gtag('event','conversion', { transport_type: 'beacon' })`, com o rótulo de `SITE.gadsConversions.whatsapp` ou `.phone` conforme o `href` (`tel:` é telefone). Se `SITE.ga4Id` estiver preenchido, também vão ao GA4 os eventos `click_whatsapp` e `click_phone` com `region` e `link_location`. A configuração chega ao `main.js` por `window.GB_TRACK`. **Nunca** use `preventDefault` nem navegue pelo callback: com bloqueador de anúncios o botão de WhatsApp para de funcionar.
-- Telefone sempre como `tel:+55...`, e WhatsApp com `https://wa.me/<e164>?text=...` codificado.
+- Telefone sempre como `tel:+55...`, e WhatsApp com `https://wa.me/<e164>?text=...` codificado. A mensagem termina com "Vim pelo site <domínio>." e, se a URL trouxer `gclid` ou `utm_campaign`, o `main.js` acrescenta o código do anúncio e a campanha (guardados no `sessionStorage`).
 - Breakpoints: 420px (logo e placa menores), 600px, 900px (grades) e 1180px (menu completo; abaixo dele, hambúrguer e barra fixa `.dock`). Teste em 320px: nenhuma página pode ter rolagem horizontal.
 - A imagem do hero (LCP) não pode ter `loading="lazy"`. Ela tem preload com `media` separado para celular (`hero-m-*`) e desktop (`hero-*`). Todas as imagens levam `width` e `height`.
 - Um único `<h1>` por página, no hero.
