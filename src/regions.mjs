@@ -36,12 +36,21 @@ export const SITE = {
   // [CONFIRMAR] ID de medição do GA4 (G-XXXXXXXXXX). Vazio: os eventos click_whatsapp e
   // click_phone não são enviados.
   ga4Id: '',
-  years: 20,
+  // Números e depoimentos só entram com fonte confirmada: a IA repete o que está na
+  // página. null ou lista vazia esconde o item. [CONFIRMAR] com a empresa.
+  years: null, // ex.: 20 (anos de mercado)
+  jobs: null, // ex.: '12 mil+' (atendimentos realizados)
+  testimonials: [], // [['texto do cliente', 'Nome S.'], ...], só depoimentos reais e autorizados
+  // Data da última revisão do conteúdo (aparece no rodapé e no JSON-LD). Atualize ao mudar o texto.
+  updated: '2026-12-05',
   mainHost: 'guinchosbrasil.com.br',
 };
 
 export const canonical = (host) => `https://www.${host}/`;
 
+// index: false em uma região → a página sai com <meta name="robots" content="noindex, follow">
+// e um sitemap vazio. Serve para domínio que fica só como landing do Google Ads (o Ads não
+// depende de indexação). Padrão: indexada. Decisão domínio a domínio, com o Pedro.
 export const REGIONS = [
   {
     slug: '',

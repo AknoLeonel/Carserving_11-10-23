@@ -9,7 +9,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { REGIONS, canonical } from '../src/regions.mjs';
+import { REGIONS, SITE, canonical } from '../src/regions.mjs';
 import { render } from '../src/page.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -51,12 +51,14 @@ fs.rmSync(path.join(ROOT, 'r'), { recursive: true, force: true });
 for (const f of ['index.html', 'robots.txt', 'sitemap.xml']) fs.rmSync(path.join(ROOT, f), { force: true });
 
 const robots = (host) => `User-agent: *\nAllow: /\n\nSitemap: ${canonical(host)}sitemap.xml\n`;
-const sitemap = (host) => `<?xml version="1.0" encoding="UTF-8"?>
+// Região com index: false fica fora do sitemap (a página tem noindex)
+const sitemap = (r) => `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>${canonical(host)}</loc>
+${r.index === false ? '' : `  <url>
+    <loc>${canonical(r.host)}</loc>
+    <lastmod>${SITE.updated}</lastmod>
   </url>
-</urlset>
+`}</urlset>
 `;
 
 const FILES = [['/', 'index.html'], ['/robots.txt', 'robots.txt'], ['/sitemap.xml', 'sitemap.xml']];
@@ -65,7 +67,7 @@ for (const r of REGIONS) {
   const dir = `r/${dirOf(r)}/`;
   write(`${dir}index.html`, render(r, { year }));
   write(`${dir}robots.txt`, robots(r.host));
-  write(`${dir}sitemap.xml`, sitemap(r.host));
+  write(`${dir}sitemap.xml`, sitemap(r));
   const has = [{ type: 'host', value: `(?:www\\.)?${r.host.replace(/\./g, '\\.')}` }];
   for (const [source, file] of FILES) rewrites.push({ source, has, destination: `/${dir}${file}` });
 }
